@@ -131,63 +131,73 @@
   .marks td:first-child { white-space:nowrap; }
   .marks .mk { margin-top:.8em; }
   .teach .mk, .howto .mk { font-size:26px; }
-  #sheet { display:none; }
+  @font-face { font-family:'Playpen Sans'; font-weight:100 800; font-display:swap; src:url(../common/fonts/playpen-sans.woff2) format('woff2'); }
+  @font-face { font-family:'Fredoka'; font-weight:600; font-display:swap; src:url(../common/fonts/fredoka-600.woff2) format('woff2'); }
+  #sheet { display:none; font-family:'Playpen Sans','Andika','Jua','Apple SD Gothic Neo',sans-serif; color:#23284d; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    --c1:#ff7a59; --c2:#2bb3e6; --c3:#35b56a; --c4:#a66bff; --c5:#f5a800; }
   @media print {
     header, nav, main, footer { display:none !important; }
     html, body { background:#fff !important; }
     #sheet { display:block; padding:6mm 4mm; }
-    #sheet h2 { font-size:22px; margin:0 0 4px; }
-    #sheet .meta { display:flex; justify-content:space-between; font-size:16px; margin-bottom:10px; }
+    #sheet h2 { font-family:'Fredoka','Playpen Sans',sans-serif; font-weight:600; font-size:25px; margin:0 0 5px; color:#fff; background:var(--stage, var(--c2)); border-radius:4mm; padding:1.5mm 5mm; }
+    #sheet .meta { display:flex; justify-content:space-between; font-size:16px; margin-bottom:10px; padding:0 2mm; }
     .row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:12px; }
-    .guide { height:19mm; border-top:1px solid #888; border-bottom:1.5px solid #444; position:relative; }
-    .guide::before { content:''; position:absolute; left:0; right:0; top:50%; border-top:1px dashed #aaa; }
-    .guide span { position:absolute; left:4px; bottom:-1.5mm; font-size:14mm; line-height:19mm; color:#c4c4c4; letter-spacing:2px; }
+    .guide { height:19mm; border-top:1px solid #9bd4ee; border-bottom:1.5px solid #2b8fc0; position:relative; }
+    .guide::before { content:''; position:absolute; left:0; right:0; top:50%; border-top:1px dashed #f2a0a0; }
+    .guide span { position:absolute; left:4px; bottom:-1.5mm; font-size:14mm; line-height:19mm; color:#fff; -webkit-text-stroke:.45mm #8089b3; paint-order:stroke fill; letter-spacing:2px; }
     .guide span.model { color:#222; }
     .wcards { display:grid; grid-template-columns:1fr 1fr; gap:6mm; }
-    .wcard { height:84mm; border:2px dashed #888; border-radius:6mm; display:flex; align-items:center; justify-content:center; font-size:24mm; break-inside:avoid; }
+    .wcard { height:84mm; border:2px dashed var(--c2); border-radius:6mm; display:flex; align-items:center; justify-content:center; font-size:24mm; break-inside:avoid; }
     .bingo { display:grid; grid-template-columns:repeat(3,1fr); width:150mm; margin:3mm auto 8mm; }
-    .bingo div { height:33mm; border:1.5px solid #333; display:flex; align-items:center; justify-content:center; font-size:11mm; }
+    .bingo div { height:33mm; border:1.5px solid var(--c2); display:flex; align-items:center; justify-content:center; font-size:11mm; }
     .calls { font-size:16px; margin-top:4mm; }
     @page { margin:10mm; }
     #sheet .mk .se { opacity:1; }
     .pb { break-after:page; }
-    .hw h3 { font-size:13px; font-weight:400; margin:5mm 0 2.5mm; color:#333; }
-    .hw h3 b { display:inline-block; font-size:17px; border:1.5px solid #333; border-radius:20px; padding:.6mm 4mm; margin-right:3mm; color:#000; }
+    .hw h3 { font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif; font-size:13px; font-weight:400; margin:5mm 0 2.5mm; color:#444; --c:var(--c1); }
+    .hw h3:nth-of-type(4n+2) { --c:var(--c2); } .hw h3:nth-of-type(4n+3) { --c:var(--c3); } .hw h3:nth-of-type(4n+4) { --c:var(--c4); }
+    .hw h3 b { display:inline-block; font-family:'Fredoka','Playpen Sans',sans-serif; font-weight:600; font-size:17px; background:var(--c); border-radius:20px; padding:.8mm 4.5mm; margin-right:3mm; color:#fff; }
+    .hw .n { font-family:'Fredoka',sans-serif; font-weight:600; color:var(--c1); margin-right:1.5mm; }
+    .hw .box { color:var(--c2); }
     .prove { display:grid; grid-template-columns:repeat(5, 1fr); gap:3mm 2mm; }
-    .prove span { font-size:9.5mm; letter-spacing:.1em; text-align:center; padding:6mm 0 4mm; border:1px solid #bbb; border-radius:3mm; }
+    .prove span { font-size:9.5mm; letter-spacing:.1em; text-align:center; padding:6mm 0 4mm; border:1.5px solid #ffc9a8; background:#fff6ee; border-radius:3mm; }
     .row.trace { grid-template-columns:13mm 1fr 1fr 1fr; align-items:center; margin-bottom:3.2mm; }
     .pic { display:inline-block; width:12mm; height:12mm; }
     .pic svg { width:100%; height:100%; display:block; }
     .guide.wide { margin-bottom:5mm; }
-    .two { display:grid; grid-template-columns:1fr 1fr; gap:4mm 8mm; }
-    .pick { display:flex; align-items:center; gap:5mm; border:1px solid #bbb; border-radius:3mm; padding:2mm 4mm; break-inside:avoid; }
-    .pick b { font-size:9mm; font-weight:400; min-width:27mm; }
-    .pick .pic { width:15mm; height:15mm; }
-    .chk { display:grid; grid-template-columns:14mm 1fr; gap:1mm 3mm; align-items:center; border:1px solid #bbb; border-radius:3mm; padding:2mm 3mm 4mm; break-inside:avoid; }
+    .two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4mm 6mm; }
+    .pick { display:flex; align-items:center; justify-content:space-between; gap:2mm; border:1.5px solid #a9dcf3; border-radius:3mm; padding:2mm 4mm; break-inside:avoid; }
+    .pick b { font-size:8.5mm; font-weight:500; min-width:25mm; }
+    .pick .pic { width:14mm; height:14mm; }
+    .chk { display:grid; grid-template-columns:14mm 1fr; gap:1mm 3mm; align-items:center; border:1.5px solid #d3bbff; border-radius:3mm; padding:2mm 3mm 4mm; break-inside:avoid; }
     .chk label { display:block; font-size:5.5mm; }
     .chk .guide { grid-column:1 / -1; height:15mm; }
-    .wbox { border:1.5px dashed #777; border-radius:3mm; padding:2mm 4mm; font-size:6.5mm; text-align:center; margin-bottom:3mm; white-space:pre-wrap; }
+    .wbox { border:1.5px dashed var(--c3); background:#f0faf3; border-radius:3mm; padding:2mm 4mm; font-size:6.5mm; text-align:center; margin-bottom:3mm; white-space:pre-wrap; }
     .gboxes { display:flex; gap:4mm; }
-    .gbox { flex:1; border:1.5px solid #555; border-radius:3mm; padding:2mm 4mm 4mm; }
-    .gbox b { font-size:6.5mm; font-weight:400; }
-    .blank { height:11mm; border-bottom:1.5px solid #555; }
-    .sent { border:1px solid #bbb; border-radius:3mm; padding:2mm 4mm 3mm; break-inside:avoid; }
+    .gbox { flex:1; border:1.5px solid var(--c1); border-radius:3mm; padding:2mm 4mm 4mm; }
+    .gbox:nth-child(2) { border-color:var(--c2); } .gbox:nth-child(3) { border-color:var(--c3); }
+    .gbox b { font-size:6.5mm; font-weight:700; color:var(--c1); }
+    .gbox:nth-child(2) b { color:var(--c2); } .gbox:nth-child(3) b { color:var(--c3); }
+    .blank { height:11mm; border-bottom:1.5px solid #8a90b0; }
+    .sent { border:1.5px solid #a9dcf3; border-radius:3mm; padding:2mm 4mm 3mm; break-inside:avoid; }
     .sent p { font-size:6.2mm; margin:0 0 2mm; }
     .sent .opt { display:inline-flex; align-items:center; gap:2mm; font-size:8mm; margin-right:8mm; }
     .sent .pic { width:14mm; height:14mm; }
     .join { margin-bottom:6mm; break-inside:avoid; }
     .join p { font-size:6.5mm; margin:0 0 1mm; }
     .join .out { margin-top:3mm; }
-    .join i { display:inline-block; width:38mm; border-bottom:1.5px solid #333; margin:0 2mm; }
-    .story { border:1.5px solid #555; border-radius:4mm; padding:3mm 5mm; margin-bottom:5mm; }
+    .join i { display:inline-block; width:38mm; border-bottom:2px solid var(--c1); margin:0 2mm; }
+    .join .out .n { color:var(--c3); }
+    .story { border:2px solid #ffcf66; background:#fffaea; border-radius:4mm; padding:3mm 5mm; margin-bottom:5mm; }
     .story p { font-size:6.5mm; line-height:1.5; margin:0 0 2mm; }
-    .story .stars { font-size:5mm; color:#444; margin:0; }
+    .story .stars { font-size:5mm; color:#555; margin:0; }
+    .story .stars b { font-size:9mm; font-weight:400; color:var(--c5); letter-spacing:2mm; vertical-align:middle; }
     .yn { display:flex; justify-content:space-between; font-size:6.2mm; margin-bottom:3.5mm; white-space:pre; }
     .dict { display:grid; grid-template-columns:1fr 60mm; gap:6mm; }
     .dict p { font-size:14px; margin:2mm 0 1mm; }
     .dict .draw { height:auto; margin:0; }
     .hw > .draw { height:46mm; margin:0; }
-    .draw { border:2px solid #888; border-radius:10px; height:38mm; margin-top:8px; padding:6px; font-size:15px; }
+    .draw { border:2px dashed #9ad9b0; border-radius:10px; height:38mm; margin-top:8px; padding:6px; font-size:15px; }
   }
 </style>
 </head>
@@ -623,26 +633,26 @@ function printHomework(d) {
         shuffle([w, ...shuffle(pics.filter(x => x !== w)).slice(0, 2)]).map(x => pic(x[0]))))),
       sec('Check and Write', '그림을 보고 맞는 소리에 체크. 그리고 단어를 써요.'),
       el('div', { cls: 'two' }, check.map(w => el('div', { cls: 'chk' }, pic(w[0]),
-        el('div', {}, shuffle([labelOf(w[0]), u.groups.find(g => g[0] !== labelOf(w[0]))[0]]).map(l => el('label', {}, '☐ ' + l))), guide())))];
+        el('div', {}, shuffle([labelOf(w[0]), u.groups.find(g => g[0] !== labelOf(w[0]))[0]]).map(l => el('label', {}, el('span', { cls: 'box' }, '☐'), ' ' + l))), guide())))];
   } else if (p.part === 1) {
     body = [...sheetHead(d, 'Sentences'),
       sec('Find and Write', '단어를 소리끼리 나눠 써요.'),
       el('div', { cls: 'wbox' }, shuffle(ws.map(w => w[0])).join('   ')),
       el('div', { cls: 'gboxes' }, u.groups.map(([name, list]) => el('div', { cls: 'gbox' }, el('b', {}, name), list.map(() => el('div', { cls: 'blank' }))))),
       sec('Read and Check', '문장을 읽고 맞는 그림에 체크.'),
-      el('div', { cls: 'two' }, u.sents.map((x, i) => el('div', { cls: 'sent' }, el('p', {}, (i + 1) + '. ' + x[0]), shuffle([x[1], x[2]]).map(e => el('span', { cls: 'opt' }, '☐', e.split(',').map(pic)))))),
+      el('div', { cls: 'two' }, u.sents.map((x, i) => el('div', { cls: 'sent' }, el('p', {}, el('b', { cls: 'n' }, (i + 1) + '.'), x[0]), shuffle([x[1], x[2]]).map(e => el('span', { cls: 'opt' }, el('span', { cls: 'box' }, '☐'), e.split(',').map(pic)))))),
       pageBreak(),
       sec('Fill in the blanks', '두 문장을 한 문장으로 만들어요.'),
-      ...u.joins.map((j, i) => el('div', { cls: 'join' }, el('p', {}, (i + 1) + '. ' + j[0]), el('p', {}, j[1]),
-        el('p', { cls: 'out' }, '➜ ', j[2].split('___').flatMap((t, k) => k ? [el('i', {}), t] : [t])))),
+      ...u.joins.map((j, i) => el('div', { cls: 'join' }, el('p', {}, el('b', { cls: 'n' }, (i + 1) + '.'), j[0]), el('p', {}, j[1]),
+        el('p', { cls: 'out' }, el('b', { cls: 'n' }, '➜'), j[2].split('___').flatMap((t, k) => k ? [el('i', {}), t] : [t])))),
       sec('Write', '마음에 드는 문장 하나를 골라 써요.'), ...lines(2)];
   } else if (p.part === 2) {
     body = [...sheetHead(d, 'Story'),
       sec('Read and Write', '글을 5번 읽고, 읽을 때마다 별을 색칠해요. 그리고 베껴 써요.'),
-      el('div', { cls: 'story' }, u.story.map(t => el('p', {}, t)), el('p', { cls: 'stars' }, 'Practice and color the star!  ☆ ☆ ☆ ☆ ☆')),
+      el('div', { cls: 'story' }, u.story.map(t => el('p', {}, t)), el('p', { cls: 'stars' }, 'Practice and color the star!  ', el('b', {}, '☆☆☆☆☆'))),
       ...lines(6), pageBreak(),
       sec('Read and Check', '글을 다시 읽고 Yes나 No에 체크.'),
-      ...u.yn.map((q, i) => el('div', { cls: 'yn' }, el('span', {}, (i + 1) + '. ' + q[0]), el('span', {}, '☐ Yes   ☐ No'))),
+      ...u.yn.map((q, i) => el('div', { cls: 'yn' }, el('span', {}, el('b', { cls: 'n' }, (i + 1) + '.'), q[0]), el('span', {}, el('span', { cls: 'box' }, '☐'), ' Yes   ', el('span', { cls: 'box' }, '☐'), ' No'))),
       sec('Read and Draw', '읽고 그림을 그려요.'),
       el('div', { cls: 'story' }, el('p', {}, u.draw)), el('div', { cls: 'draw' }),
       sec('My Dictionary', '단어 하나를 골라 그림과 문장을 써요.'),
@@ -655,7 +665,7 @@ function printHomework(d) {
       sec('My best sentences', '제일 좋아하는 문장 세 개를 써요.'), ...lines(3),
       sec('Draw', '40일 동안 제일 재미있었던 것을 그려요.'), el('div', { cls: 'draw' })];
   }
-  $('#sheet').replaceChildren(el('div', { cls: 'hw' }, body));
+  $('#sheet').replaceChildren(el('div', { cls: 'hw', style: '--stage:' + stageColor(d) }, body));
   window.print();
 }
 function printCards(words) {

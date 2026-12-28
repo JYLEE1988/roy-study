@@ -125,7 +125,15 @@ const PICS = {
   horn: '<path d="M4 20v8h8l24 12V8L12 20zM36 16h3a8 8 0 0 1 0 16h-3M12 20v8"/>',
   frog: '<ellipse cx="24" cy="30" rx="16" ry="11"/><circle cx="15" cy="16" r="5"/><circle cx="33" cy="16" r="5"/><path d="M15 16h.1M33 16h.1M14 32q10 6 20 0M8 38l-4 6h8M40 38l4 6h-8"/>',
   dog: '<path d="M12 14c-6 0-8 6-6 16 4 0 6-4 6-8M36 14c6 0 8 6 6 16-4 0-6-4-6-8M12 16c0-6 6-10 12-10s12 4 12 10v12c0 8-6 14-12 14s-12-6-12-14zM19 22h.1M29 22h.1M21 30h6l-3 3zM24 33v4M20 38q4 3 8 0"/>',
-  log: '<ellipse cx="38" cy="24" rx="5" ry="9"/><path d="M38 15H10a5 9 0 0 0 0 18h28M14 20h10M18 28h12"/><circle cx="38" cy="24" r="2"/>'
+  log: '<ellipse cx="38" cy="24" rx="5" ry="9"/><path d="M38 15H10a5 9 0 0 0 0 18h28M14 20h10M18 28h12"/><circle cx="38" cy="24" r="2"/>',
+  hunt: '<circle cx="20" cy="20" r="12"/><path d="M29 29l13 13"/><ellipse cx="17" cy="22" rx="3" ry="4"/><circle cx="14" cy="15" r="1.200"/><circle cx="18" cy="13.500" r="1.200"/><circle cx="22" cy="15" r="1.200"/><ellipse cx="38" cy="14" rx="2.500" ry="3.500"/><path d="M36 8h.1M40 8h.1"/>',
+  bump: '<path d="M2 40h14q8-12 16 0h14M6 30v-8l4-2 3-6h12l3 6 4 2v8z"/><circle cx="11" cy="31" r="3.500"/><circle cx="27" cy="31" r="3.500"/><path d="M38 14l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"/>',
+  when: '<circle cx="19" cy="27" r="15"/><path d="M19 17v10l6 4"/>' + '<text x="40" y="17" text-anchor="middle" font-size="20" stroke="none" fill="#222">?</text>',
+  which: '<rect x="3" y="20" width="16" height="16" rx="2"/><circle cx="38" cy="28" r="8"/>' + '<text x="26" y="17" text-anchor="middle" font-size="18" stroke="none" fill="#222">?</text>' + '<path d="M11 42v-3M38 42v-3"/>',
+  this: '<path d="M20 4v14M20 18l-5-6M20 18l5-6"/><circle cx="20" cy="33" r="11"/><path d="M14 30q6-6 12 0M13 36q7 5 14 0"/>',
+  that: '<path d="M6 42L30 18M30 18h-8M30 18v8" stroke-dasharray="4 4"/><circle cx="39" cy="9" r="6"/><path d="M35 8q4-3 8 0"/>',
+  ride: '<circle cx="11" cy="36" r="7"/><circle cx="37" cy="36" r="7"/><path d="M11 36l8-12h12l6 12M19 24l6 12H11M31 24l-2-5h5"/><circle cx="22" cy="7" r="4"/><path d="M22 11l-3 10 6 4M21 14l9 5"/>',
+  cute: '<path d="M10 20L8 6l10 6M38 20l2-14-10 6"/><circle cx="24" cy="26" r="16"/><path d="M17 24v2M31 24v2M22 31h4l-2 2zM24 33q-3 4-6 1M24 33q3 4 6 1M6 28h6M36 28h6"/><path d="M40 8c0-3 4-3 4 0 0 2-4 5-4 5s-4-3-4-5c0-3 4-3 4 0z"/>'
 };
 const pic = word => {
   const s = document.createElement('span');
