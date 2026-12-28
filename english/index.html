@@ -119,7 +119,7 @@
   .bonus a:active, .bonus button:active { transform:translateY(3px); box-shadow:0 1px 0 #f0b9a8; }
   .mk { font-family:var(--read); font-size:30px; line-height:1; display:inline-block; margin:1.15em .6em .35em 0; letter-spacing:.05em; white-space:nowrap; }
   .mk span { position:relative; display:inline-block; }
-  .mk .sv::before { content:'˘'; position:absolute; left:0; right:0; top:-.6em; text-align:center; color:var(--rocket); letter-spacing:0; }
+  .mk .sv::before { content:''; position:absolute; left:50%; top:-.12em; margin-left:-.09em; border:.07em solid var(--rocket); border-radius:50%; }
   .mk .lv::before { content:''; position:absolute; left:8%; right:14%; top:.02em; border-top:.08em solid var(--rocket); }
   .mk .se { opacity:.55; }
   .mk .se::after { content:'/'; position:absolute; left:0; right:0; top:0; text-align:center; color:var(--rocket); transform:scale(1.35); letter-spacing:0; }
@@ -148,12 +148,45 @@
     .bingo { display:grid; grid-template-columns:repeat(3,1fr); width:150mm; margin:3mm auto 8mm; }
     .bingo div { height:33mm; border:1.5px solid #333; display:flex; align-items:center; justify-content:center; font-size:11mm; }
     .calls { font-size:16px; margin-top:4mm; }
-    #sheet .steps { font-size:15px; margin:0 0 6px; }
-    #sheet .ex { border:1.5px solid #888; border-radius:10px; padding:2mm 4mm; margin-bottom:6mm; font-size:15px; }
-    #sheet .ex .mk { font-size:11mm; margin-right:10mm; }
+    @page { margin:10mm; }
     #sheet .mk .se { opacity:1; }
-    .markwords { display:grid; grid-template-columns:1fr 1fr; gap:14mm 8mm; }
-    .markwords div { font-size:20mm; letter-spacing:.14em; padding:10mm 0 5mm; border-bottom:1px solid #bbb; break-inside:avoid; }
+    .pb { break-after:page; }
+    .hw h3 { font-size:13px; font-weight:400; margin:5mm 0 2.5mm; color:#333; }
+    .hw h3 b { display:inline-block; font-size:17px; border:1.5px solid #333; border-radius:20px; padding:.6mm 4mm; margin-right:3mm; color:#000; }
+    .prove { display:grid; grid-template-columns:repeat(5, 1fr); gap:3mm 2mm; }
+    .prove span { font-size:9.5mm; letter-spacing:.1em; text-align:center; padding:6mm 0 4mm; border:1px solid #bbb; border-radius:3mm; }
+    .row.trace { grid-template-columns:13mm 1fr 1fr 1fr; align-items:center; margin-bottom:3.2mm; }
+    .pic { display:inline-block; width:12mm; height:12mm; }
+    .pic svg { width:100%; height:100%; display:block; }
+    .guide.wide { margin-bottom:5mm; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:4mm 8mm; }
+    .pick { display:flex; align-items:center; gap:5mm; border:1px solid #bbb; border-radius:3mm; padding:2mm 4mm; break-inside:avoid; }
+    .pick b { font-size:9mm; font-weight:400; min-width:27mm; }
+    .pick .pic { width:15mm; height:15mm; }
+    .chk { display:grid; grid-template-columns:14mm 1fr; gap:1mm 3mm; align-items:center; border:1px solid #bbb; border-radius:3mm; padding:2mm 3mm 4mm; break-inside:avoid; }
+    .chk label { display:block; font-size:5.5mm; }
+    .chk .guide { grid-column:1 / -1; height:15mm; }
+    .wbox { border:1.5px dashed #777; border-radius:3mm; padding:2mm 4mm; font-size:6.5mm; text-align:center; margin-bottom:3mm; white-space:pre-wrap; }
+    .gboxes { display:flex; gap:4mm; }
+    .gbox { flex:1; border:1.5px solid #555; border-radius:3mm; padding:2mm 4mm 4mm; }
+    .gbox b { font-size:6.5mm; font-weight:400; }
+    .blank { height:11mm; border-bottom:1.5px solid #555; }
+    .sent { border:1px solid #bbb; border-radius:3mm; padding:2mm 4mm 3mm; break-inside:avoid; }
+    .sent p { font-size:6.2mm; margin:0 0 2mm; }
+    .sent .opt { display:inline-flex; align-items:center; gap:2mm; font-size:8mm; margin-right:8mm; }
+    .sent .pic { width:14mm; height:14mm; }
+    .join { margin-bottom:6mm; break-inside:avoid; }
+    .join p { font-size:6.5mm; margin:0 0 1mm; }
+    .join .out { margin-top:3mm; }
+    .join i { display:inline-block; width:38mm; border-bottom:1.5px solid #333; margin:0 2mm; }
+    .story { border:1.5px solid #555; border-radius:4mm; padding:3mm 5mm; margin-bottom:5mm; }
+    .story p { font-size:6.5mm; line-height:1.5; margin:0 0 2mm; }
+    .story .stars { font-size:5mm; color:#444; margin:0; }
+    .yn { display:flex; justify-content:space-between; font-size:6.2mm; margin-bottom:3.5mm; white-space:pre; }
+    .dict { display:grid; grid-template-columns:1fr 60mm; gap:6mm; }
+    .dict p { font-size:14px; margin:2mm 0 1mm; }
+    .dict .draw { height:auto; margin:0; }
+    .hw > .draw { height:46mm; margin:0; }
     .draw { border:2px solid #888; border-radius:10px; height:38mm; margin-top:8px; padding:6px; font-size:15px; }
   }
 </style>
@@ -172,8 +205,9 @@
 <div id="sheet" class="en"></div>
 
 <script src="../common/record.js"></script>
+<script src="units.js"></script>
+<script src="pics.js"></script>
 <script>
-const RG_TRACK = 'https://www.readinggate.com/ko/8th/daily';
 const RG_PHONICS1 = 'https://www.readinggate.com/ko/8th/library/kinder/dodoabc/phonics1';
 const RG_PHONICS2 = 'https://www.readinggate.com/ko/8th/library/kinder/dodoabc/phonics2';
 const PREK = 'https://www.readinggate.com/ko/8th/library/kinder/dodoabc/';
@@ -181,60 +215,25 @@ const RG = 'https://www.readinggate.com/ko/8th/';
 const RG_PRACTICE = 'https://www.readinggate.com/ko/8th/word-practice/eb';
 const RG_SHEET = n => 'https://ozreport.a1edu.com/OZ/WorkSheet.html?args1=EBKB' + String(n).padStart(3, '0');
 
-// [소리, 영상 세트(1=Phonics 1, 2=Phonics 2), 영상 이름, 단어, 종류(r=챈트 복습, n=새 영상, t=소리 쪼개기, m=섞어 읽기), 책(숫자=KB 트랙 1 번호)]
-const DAYS = [
-  ['bl / cl / fl', 2, 'bl/cl', ['flag','clap','plum','sled','glad','block'], 'r', 25],
-  ['br / cr / dr', 2, 'br/cr', ['crab','drum','brick','dress','crop','bring'], 'r', 26],
-  ['fr / gr / tr', 2, 'dr/fr, gr/tr', ['frog','grin','trip','truck','grass','fresh'], 'r', 27],
-  ['st / sw', 2, 'st/sw', ['stop','step','stick','swim','swing','sweet'], 'r', 28],
-  ['sk / sn / sp', 2, 'sk/sm, sn/sp', ['skip','snap','spin','smell','snack','spot'], 'r', 29],
-  ['-st', 0, '', ['nest','fast','list','just','best','lost'], 't', 'Mouse in the Box'],
-  ['-sk / -sp', 0, '', ['desk','mask','task','ask','crisp','gasp'], 't', 'Dino and Bono'],
-  ['-nd', 0, '', ['hand','sand','pond','wind','bend','stand'], 't', 'Bear and Bird'],
-  ['-nt', 0, '', ['tent','ant','hunt','mint','plant','print'], 't', 'At the Restaurant'],
-  ['-mp', 0, '', ['jump','lamp','camp','bump','stamp','stomp'], 't', "Hannah's Trip"],
-  ['-lt / -ft', 0, '', ['belt','melt','gift','left','soft','lift'], 't', 'Amy Helps Her Mommy'],
-  ['sh', 2, 'sh/ch', ['ship','shop','fish','dish','brush','shell'], 'n', 'My Grandma'],
-  ['ch / wh', 2, 'sh/ch, ph/wh', ['chip','chest','lunch','whale','when','whip'], 'n', 30],
-  ['th', 2, 'th/ng', ['thin','bath','this','that','moth','cloth'], 'n', 'Lazy Daisy'],
-  ['ng / nk', 2, 'th/ng, ck/nk', ['ring','sing','long','pink','bank','drink'], 'n', 'Hiss the Snake'],
-  ['ck', 2, 'ck/nk', ['duck','sock','kick','black','clock','truck'], 'n', "Sophia's Alien"],
-  ['a_e', 1, 'ake/ale, ase/ate', ['cake','lake','gate','flame','plane','snake'], 'n', 16],
-  ['i_e', 1, 'ice/ide', ['kite','bike','five','slide','smile','prize'], 'n', 18],
-  ['o_e', 1, 'o_e 영상(목록 뒤쪽)', ['rose','home','bone','stone','smoke','globe'], 'n', 19],
-  ['u_e', 1, 'u_e 영상(목록 뒤쪽)', ['cube','tube','cute','mule','flute','June'], 'n', 20],
-  ['e_e', 1, 'ea/ee', ['Pete','these','cape','kite','note','cute'], 'n', 17],
-  ['ai / ay', 2, 'ay/ai', ['rain','train','snail','play','stay','tray'], 'n', 21],
-  ['ee / ea', 1, 'ea/ee', ['sleep','green','tree','leaf','beach','dream'], 'n', 'Little Sam'],
-  ['oa / oe', 2, 'oa/oe', ['boat','goat','soap','toast','float','toe'], 'n', 'The Chocolate Cake'],
-  ['ow / ew', 2, 'ew/oo', ['snow','grow','blow','stew','new','flew'], 'n', 23],
-  ['ie / igh', 2, 'ie/igh', ['pie','tie','night','light','bright','flight'], 'n', 'Strawberry Picking'],
-  ['y', 2, 'y', ['sky','fly','cry','happy','funny','sunny'], 'n', 'My Favorite Colors'],
-  ['oo', 2, 'ew/oo', ['moon','spoon','pool','book','foot','cook'], 'n', 'Just Me and Dad'],
-  ['oy / oi', 2, 'oy/oi', ['boy','toy','joy','coin','soil','point'], 'n', 22],
-  ['ow / ou', 2, 'ow/ou', ['cow','brown','clown','house','cloud','shout'], 'n', 'Bee Trouble'],
-  ['ar', 2, 'ar/or', ['car','star','farm','shark','smart','start'], 'n', 24],
-  ['or', 2, 'ar/or', ['corn','fork','horse','storm','short','sport'], 'n', "Connie's Best Friend"],
-  ['ir / ur', 2, 'ir/ur', ['bird','girl','shirt','turn','burn','nurse'], 'n', "Pepper's Prize"],
-  ['er', 0, '', ['her','fern','sister','winter','under','river'], 't', 'The Crab in the Shell'],
-  ['au / aw', 2, 'au/aw', ['saw','draw','paw','straw','sauce','haul'], 'n', 'The Pizza Party'],
-  ['kn / wr', 2, 'kn/wr', ['knee','knife','knock','write','wrist','wrap'], 'n', 'Mind Your Manners, Billy!'],
-  ['ph', 2, 'ph/wh', ['phone','photo','graph','dolphin','elephant','alphabet'], 'n', "Jojo's Trunk"],
-  ['mix 1', 0, '', ['stamp','flake','chest','slide','think','stone'], 'm', "Sunny's Violin"],
-  ['mix 2', 0, '', ['train','sleep','float','bright','cloud','storm'], 'm', 'Brownie and the Dragon'],
-  ['mix 3', 0, '', ['shark','straw','knock','phone','spoon','shirt'], 'm', 'Rainy Day Fun']
-];
-const STAGE_COLORS = ['#ff7a59', '#f2a900', '#27b3e0', '#9b6cf5', '#19c37d', '#ff5fa8', '#3d8bff'];
+// 날마다: [소리, 영상 세트(1=Phonics 1, 2=Phonics 2), 영상 이름, 오늘 단어 6개, 종류(n=새 영상, t=소리 쪼개기, r=복습), 책]
+const TOTAL = 40, LAST = TOTAL - 1;
+const unitOf = d => Math.min(Math.floor(d / 3), UNITS.length - 1);
+const partOf = d => d === LAST ? 3 : d % 3;
+const wordsOf = u => u.words.map(x => x.split('|')[0]);
+const DAYS = Array.from({ length: TOTAL }, (_, d) => {
+  const u = UNITS[unitOf(d)], w = wordsOf(u), part = partOf(d);
+  if (part === 3) return ['mix', 0, '', UNITS.filter((_, i) => i % 2 === 0).slice(0, 6).map(x => wordsOf(x)[1]), 'r', DAY_BOOKS[d]];
+  const words = [w.slice(0, 6), w.slice(4), [w[0], w[2], w[5], w[7], w[8], w[9]]][part];
+  return [u.pat, ...(u.video || [0, '']), words, part === 0 ? (u.video ? 'n' : 't') : 'r', DAY_BOOKS[d]];
+});
+const STAGE_COLORS = ['#ff7a59', '#27b3e0', '#9b6cf5', '#19c37d', '#f2a900'];
 const stageColor = d => STAGE_COLORS[STAGES.findLastIndex(([start]) => start <= d)];
 const STEP_COLORS = ['#ffe08a', '#bfe9ff', '#ffd0c4', '#d9c8ff', '#c4f0da'];
-const STAGES = [[0, '앞 블렌드 복습'], [5, '끝 블렌드'], [11, '두 글자 한 소리'], [16, '매직 e'], [21, '모음 두 개'], [30, 'r이 붙는 모음'], [34, '남은 소리와 마무리'], [40, '']];
+const STAGES = [[0, '끝 블렌드'], [6, '두 글자 한 소리'], [18, '매직 e'], [27, '모음 두 개'], [36, 'r이 붙는 모음'], [40, '']];
 const stageOf = d => STAGES.filter(([start]) => start <= d).pop()[1];
 const BOOKS = ["Ben's Party","Panda and Hen","The King's Key","Monkey's Cake","The Sailing","The Magic Vase","The Ram's Ham","Dad's New Cap","My Pet, Spider","Ten Hens","The Swimming Pig","A Big Mix","Fox Needs a Mop","The Cub in Mud","Mum's Bun","The Cake on Jake","Pete's Leaf","Mike's Kite","The Rose","The Man's Flute","Jay's Monster","The Boy's Owl","The Snow Stew","Mum And the Horse","Blane's Game","The Brave Bride","The Frog's Crown","The Magic Stew","Jim's Ski Trip","The White Whale"];
 // 단계별 가르치는 법: [무엇인지, 이렇게 알려 주기, 자주 틀리는 곳]
 const TEACH = [
-  ['자음 두 개가 나란히 붙어 있고, 둘 다 자기 소리를 냅니다. fl은 /f/와 /l/을 빠르게 이어 낸 소리예요. 이미 배운 것이라 빨리 읽는 연습이 목적입니다.',
-   '뒤에서부터 붙입니다. flag라면 "lag"를 먼저 읽고, 앞에 f를 붙여 "flag". 카드를 넘기며 3초 안에 읽기 놀이를 해요.',
-   '두 자음 사이에 "으"를 넣어 "프을래그"처럼 읽는 것. 두 소리를 미끄러지듯 붙이게 합니다.'],
   ['단어 끝에 자음 두 개가 붙어 있습니다. nest는 n-e-s-t, 소리가 네 개예요. 지안이가 지금 배우는 곳입니다.',
    '엄마가 단어를 천천히 말하면 손가락으로 소리를 하나씩 톡톡 칩니다(nest는 네 번). 그다음 "nes"까지 읽고 t를 붙여 한 번에 읽어요. 쓸 때도 톡톡 친 개수만큼 글자를 씁니다.',
    '끝에서 두 번째 소리를 빼먹는 것(hand를 had, jump를 jup). n과 m이 특히 잘 빠집니다. 끝에 "으"를 붙여 "네스트"로 읽는 것도 잡아 주세요.'],
@@ -249,10 +248,7 @@ const TEACH = [
    '두 모음을 따로따로 읽는 것(rain을 "라인"). oo는 소리가 둘입니다: moon은 길게 "우", book은 짧게. ow도 둘이에요: snow는 "오우", cow는 "아우". 틀리면 다른 소리로 한 번 더 읽어 보게 합니다.'],
   ['모음 뒤에 r이 오면 모음 소리가 바뀝니다. ar은 "아r"(car), or은 "오r"(corn). er, ir, ur은 철자가 달라도 셋 다 같은 "어r" 소리예요(her, bird, turn).',
    '모음과 r에 밑줄 하나를 긋고 한 소리로 읽습니다. car는 c-ar, 소리 두 개. 혀를 뒤로 말아 r 소리를 끝까지 내게 해요. er, ir, ur 카드를 섞어 놓고 "소리는 같네!"를 찾게 합니다.',
-   '한국식으로 r을 빼고 읽는 것(car를 "카", bird를 "버드"). 모음을 원래 짧은 소리로 읽는 것(bird를 "비r드").'],
-  ['소리를 안 내는 글자와 남은 소리입니다. kn의 k, wr의 w는 조용해요(knee, write). ph는 f 소리(phone). au와 aw는 입을 크게 벌린 "오" 소리(saw). 마지막 3일은 새 소리 없이 섞어 읽기입니다.',
-   '조용한 글자는 카드에서 연필로 살짝 X 표시를 합니다. 섞어 읽기 날에는 지금까지 카드 중 12장을 뽑아 섞고, 몇 초에 다 읽는지 재요. 막힌 카드는 따로 모아 다음 날 몸풀기에 다시 냅니다.',
-   'knee를 "크니"로 읽는 것, ph를 p로 읽는 것. 섞어 읽기에서 막히면 답을 말해 주지 말고 "밑줄 친 팀이 뭐였지?"로 다시 읽게 합니다.']
+   '한국식으로 r을 빼고 읽는 것(car를 "카", bird를 "버드"). 모음을 원래 짧은 소리로 읽는 것(bird를 "비r드").']
 ];
 // 표시 문법: (블렌드) [한 소리 팀] {매직 e 범위}, 글자 뒤 ^=짧은 모음, -=긴 모음, /=소리 없음
 function mk(spec) {
@@ -270,8 +266,6 @@ function mk(spec) {
 }
 // 단계별 표시: [예시 단어, 표시 순서, 아이에게 하는 말]
 const MARK = [
-  [['(fl)a^g', '(st)o^p', '(cr)a^b'], '모음을 찾아 위에 표시 → 붙어 있는 자음 두 개를 아래 곡선으로 잇기. 지금 학원에서 하는 그대로입니다.',
-   '"모음 어디 있어? 표시!" → "붙어 있는 친구들 찾아서 이어 줘" → "이제 읽어 보자"'],
   [['ne^(st)', 'ha^(nd)', '(st)a^(mp)'], '모음 표시 → 단어 끝의 자음 두 개를 곡선으로 잇기. stamp처럼 앞뒤에 다 있으면 곡선이 두 개입니다.',
    '"모음 표시!" → "끝에도 붙어 있는 친구들이 있네, 이어 줘" → "곡선 안에 소리가 몇 개야? 두 개 다 내 보자"'],
   [['[sh]i^p', '[ch]e^(st)', 'du^[ck]'], '한 소리를 내는 두 글자는 곡선이 아니라 곧은 밑줄 하나. 곡선은 "소리 둘", 밑줄은 "소리 하나"로 구분합니다.',
@@ -281,12 +275,9 @@ const MARK = [
   [['(tr)[a-i]n', '(sl)[e-e]p', 'm[oo]n'], '붙어 있는 모음 두 개를 밑줄 하나로 묶기 → ai, ay, ee, ea, oa는 앞 모음 위에 가로줄. oo, oy/oi, ow/ou는 새 소리라 밑줄만.',
    '"모음이 두 개 붙어 있네, 한 팀으로 묶자" → "앞에 있는 모음이 이름을 말해" → oo 같은 건 "이 팀은 자기들만의 소리가 있어"'],
   [['c[ar]', '(st)[or]m', 'b[ir]d'], '모음과 뒤의 r을 밑줄 하나로 묶기. 짧은 모음 표시도 긴 모음 가로줄도 하지 않습니다.',
-   '"모음 뒤에 r이 왔네, r이 모음이랑 한 팀이 돼서 소리를 바꿔" → "ar 팀은 아r, or 팀은 오r"'],
-  [['k/n[e-e]', 'w/r{i-te/}', '[ph]{o-ne/}'], '소리 안 나는 글자(kn의 k, wr의 w)는 사선. ph는 한 소리라 밑줄. 나머지는 앞에서 배운 표시를 그대로 씁니다.',
-   '"이 글자는 자고 있어, 쓱 긋자" → 섞어 읽기 날에는 "표시부터 하고 읽자"로 시작']
+   '"모음 뒤에 r이 왔네, r이 모음이랑 한 팀이 돼서 소리를 바꿔" → "ar 팀은 아r, or 팀은 오r"']
 ];
 const STAMPS = ['⭐','🦖','🚀','⚽','🦈','🏎️','🤖','🐉','👑','🏆','🎉'];
-const TOTAL = 40;
 
 function plan(d) {
   const [pattern, set, video, words, kind] = DAYS[d];
@@ -294,7 +285,8 @@ function plan(d) {
   const book = typeof b === 'number'
     ? { title: BOOKS[b - 1], sheet: RG_SHEET(b) }
     : { title: b, sheet: null };
-  return { isReview: kind === 'r' || kind === 'm', kind, pattern, words, book, stage: STAGES.findLastIndex(([start]) => start <= d),
+  return { isReview: kind === 'r', kind, pattern, words, book, stage: STAGES.findLastIndex(([start]) => start <= d),
+    unit: UNITS[unitOf(d)], unitNo: unitOf(d) + 1, part: partOf(d),
     video: 'Phonics ' + set + ' · ' + video, videoUrl: set === 1 ? RG_PHONICS1 : RG_PHONICS2 };
 }
 
@@ -355,54 +347,52 @@ function missions(d) {
   const swNo = round * 2 + (t === 1 ? 1 : 2);
   const list = [];
 
-  list.push(d === 0
-    ? { id: 'warm', icon: '⚡', title: '몸풀기: 오늘 단어 카드 구경', sub: '카드 6장을 하나씩 넘기며 같이 읽어 봐요', action: btn('카드 프린트', () => printCards([d])) }
-    : { id: 'warm', icon: '⚡', title: '몸풀기: 어제 카드 빨리 읽기', sub: '어제 카드 6장, 몇 초에 다 읽나? 엄마 아빠랑 대결!', action: btn('오늘 카드 프린트', () => printCards([d])) });
+  const u = p.unit, cardBtn = btn('카드 프린트', () => printCards(wordsOf(u)));
+  list.push(p.part > 0
+    ? { id: 'warm', icon: '⚡', title: '몸풀기: 카드 빨리 읽기', sub: '이 단원 카드 10장, 몇 초에 다 읽나? 엄마 아빠랑 대결!', action: el('span') }
+    : u.video
+    ? { id: 'warm', icon: '📺', title: '새 소리 배우기: ' + p.pattern, sub: p.video + ' 영상을 보고, 새 카드 10장을 같이 읽어요', action: pair(link(p.videoUrl, '영상 열기'), cardBtn) }
+    : { id: 'warm', icon: '👆', title: '소리 쪼개기: ' + p.pattern, sub: '새 카드 10장을 들으며 손가락으로 소리를 하나씩 톡톡! 그다음 이어서 읽어요', action: cardBtn });
 
-  const markBtn = btn('표시 프린트', () => printMark(d));
-  list.push(p.kind === 't'
-    ? { id: 'sound', icon: '👆', title: '소리 쪼개기: ' + p.pattern, sub: '단어를 들으며 손가락으로 소리를 하나씩 톡톡! 그다음 프린트에 표시하고 읽어요', action: markBtn }
-    : p.kind === 'm'
-    ? { id: 'sound', icon: '🃏', title: '카드 섞어 빨리 읽기', sub: '지금까지 카드 중 12장을 섞어 읽고, 프린트 단어에 표시하고 읽어요', action: markBtn }
-    : p.isReview
-    ? { id: 'sound', icon: '🎵', title: '챈트로 소리 복습: ' + p.pattern, sub: 'Phonics Chant에서 같은 소리를 찾아 따라 부르고, 프린트 단어에 표시하고 읽어요', action: pair(link(PREK + 'phonics-chant', '챈트 열기'), markBtn) }
-    : { id: 'sound', icon: '📺', title: '새 소리 배우기: ' + p.pattern, sub: p.video + ' 영상을 보고, 프린트 단어에 표시하고 읽어요', action: pair(link(p.videoUrl, '영상 열기'), markBtn) });
+  list.push({ id: 'hw', icon: '📝', title: ['숙제 1: 단어', '숙제 2: 문장', '숙제 3: 글', '마지막 숙제: 섞어 읽기'][p.part],
+    sub: ['표시하고, 따라 쓰고, 그림 고르기 (2쪽)', '소리끼리 나눠 쓰고, 문장 읽고, 두 문장 합치기 (2쪽)', '글을 5번 읽고 베껴 쓰기, Yes/No, 그리기, 내 사전 (2쪽)', '배운 단어에 표시하고, 제일 좋아하는 문장 쓰기'][p.part],
+    action: btn('숙제 프린트', () => printHomework(d)) });
 
   list.push({ id: 'book', icon: '📖', title: '책 읽어 주기: ' + p.book.title, sub: (d > 0 ? '어제 책 한 번 읽고 → ' : '') + '오늘 책을 듣고, 엄마 아빠에게 읽어 주고, 퀴즈', action: link(RG + 'library/eb/level/KB', '책 열기') });
 
   list.push([
-    { id: 'play', icon: '🕵️', title: '보물찾기', sub: '오늘 카드를 집 안에 숨겨요. 찾아와서 읽으면 성공!', action: el('span') },
+    { id: 'play', icon: '🕵️', title: '보물찾기', sub: '이 단원 카드를 집 안에 숨겨요. 찾아와서 읽으면 성공!', action: el('span') },
     { id: 'play', icon: '👀', title: '사이트 워드 + Tap! Tap! Tap!', sub: 'Sight Words 1 · ' + swNo + '번째를 보고, 게임 한 판', action: pair(link(PREK + 'sightwords1', '사이트 워드'), link(PREK + 'game-sightwords1', '게임')) },
     { id: 'play', icon: '🟦', title: '단어 빙고', sub: '빙고판을 한 장씩 나눠 갖고, 번갈아 단어를 불러요. 먼저 한 줄!', action: btn('빙고 프린트', () => printBingo(d)) },
     { id: 'play', icon: '👀', title: '사이트 워드 + Best Shooter', sub: 'Sight Words 1 · ' + swNo + '번째를 보고, 게임 한 판', action: pair(link(PREK + 'sightwords1', '사이트 워드'), link(PREK + 'game-phonics', '게임')) },
     { id: 'play', icon: '🎤', title: '더빙 스튜디오', sub: 'Level A · ' + (round + 1) + '번째 영상에 Roy 목소리를 녹음해요', action: link(RG + 'dubbing', '더빙 열기') }
   ][t]);
 
-  const sheet = p.book.sheet ? [link(p.book.sheet, '책 워크시트')] : [];
-  list.push([
-    { id: 'write', icon: '✏️', title: '따라 쓰기', sub: '오늘 단어 6개를 말하면서 써요', action: pair(btn('쓰기 프린트', () => printSheet(d)), ...sheet) },
-    { id: 'write', icon: '✏️', title: '받아쓰기', sub: '엄마 아빠가 오늘 단어 3개를 불러요. 듣고 써 보기', action: btn('빈 줄 프린트', () => printSheet(d, true)) },
-    { id: 'write', icon: '✏️', title: '따라 쓰기', sub: '오늘 단어 6개를 말하면서 써요', action: pair(btn('쓰기 프린트', () => printSheet(d)), ...sheet) },
-    { id: 'write', icon: '🖍️', title: '선생님 놀이', sub: '엄마 아빠가 단어 3개를 일부러 틀리게 써요. Roy 선생님이 빨간 펜으로 고쳐요', action: btn('빈 줄 프린트', () => printSheet(d, true)) },
-    { id: 'free', icon: '🎁', title: '내 마음대로 시간', sub: '보고 싶은 책이나 영화를 Roy가 직접 골라요', action: pair(link(RG + 'library/eb/level/KC', '이야기책'), link(RG + 'library/eb/movie/kb', '영화 책')) }
-  ][t]);
   return list;
 }
 
 function prep(d) {
-  const t = d % 5, items = [d === 0 ? '오늘 카드 6장' : '어제 카드와 오늘 카드'];
-  items.push('표시 프린트');
-  items.push(['쓰기 프린트', '빈 줄 프린트', '빙고판, 쓰기 프린트', '빈 줄 프린트, 빨간 펜', '연필'][t]);
-  if (t === 0) items.push('놀이 전에 카드 6장 숨기기');
-  if (d + 1 < TOTAL && STAGES.some(([start]) => start === d + 1)) items.push('내일부터 "' + stageOf(d + 1) + '" 단계, 새 카드 뽑아 두기');
+  const t = d % 5, part = partOf(d), items = [part === 0 ? '새 단원 카드 10장 뽑아 자르기' : '이 단원 카드 10장', '숙제 프린트', '연필과 색연필'];
+  if (t === 2) items.push('빙고판');
+  if (t === 0) items.push('놀이 전에 카드 숨기기');
   return items;
+}
+
+// 엄마용 정답
+function answers(d) {
+  const p = plan(d), u = p.unit;
+  if (p.part === 0) return [el('p', {}, el('b', {}, '오늘 숙제 정답: 표시'), '블렌드와 한 소리 팀을 다 찾았는지 봐 주세요.'), el('div', {}, u.words.map(x => mk(x.split('|')[1])))];
+  if (p.part === 1) return [el('p', {}, el('b', {}, '오늘 숙제 정답'), u.groups.map(([name, ws]) => name + ': ' + ws.join(', ')).join(' / ')),
+    el('p', {}, el('b', {}, '빈칸'), u.joins.map((j, i) => (i + 1) + '. ' + j[3]).join('   '))];
+  if (p.part === 2) return [el('p', {}, el('b', {}, '오늘 숙제 정답: Yes / No'), u.yn.map((q, i) => (i + 1) + '. ' + (q[1] ? 'Yes' : 'No')).join('   '))];
+  return [];
 }
 
 function renderToday(m) {
   const d = viewDay ?? today(), p = plan(d), ds = dayState(d), list = missions(d);
   const head = el('div', { cls: 'card mission-head', style: '--stage:' + stageColor(d) },
     el('div', { cls: 'planet-badge' }, p.pattern),
-    el('p', { cls: 'day-title' }, el('b', {}, 'Day ' + (d + 1)), stageOf(d) + (p.isReview ? ' · 아는 소리' : ' · 새 소리')),
+    el('p', { cls: 'day-title' }, el('b', {}, 'Day ' + (d + 1)), 'Unit ' + p.unitNo + ' · ' + stageOf(d) + ' · ' + ['단어', '문장', '글', '마무리'][p.part]),
     el('div', { cls: 'words' }, p.words.map(w => el('button', { 'aria-label': w + ' 듣기', on: { click: () => say(w) } }, w))));
   const doneCount = list.filter(s => ds.steps[s.id]).length, pct = Math.round(doneCount / list.length * 100);
   const steps = el('div', { cls: 'card' },
@@ -434,7 +424,7 @@ function renderToday(m) {
   const tc = TEACH[p.stage];
   const teach = el('details', { cls: 'teach' }, el('summary', {}, '👩‍🏫 ' + stageOf(d) + ', 이렇게 알려 주세요'),
     el('p', {}, el('b', {}, '무엇'), tc[0]), el('p', {}, el('b', {}, '방법'), tc[1]), el('p', {}, el('b', {}, '자주 틀리는 곳'), tc[2]),
-    el('p', {}, el('b', {}, '표시하는 법'), MARK[p.stage][1]), el('div', {}, MARK[p.stage][0].map(mk)), el('p', {}, el('b', {}, '이렇게 말해 주세요'), MARK[p.stage][2]));
+    el('p', {}, el('b', {}, '표시하는 법'), MARK[p.stage][1]), el('div', {}, MARK[p.stage][0].map(mk)), el('p', {}, el('b', {}, '이렇게 말해 주세요'), MARK[p.stage][2]), answers(d));
   m.append(head, el('p', { cls: 'prep' }, el('b', {}, '🧺 엄마 준비'), prep(d).join(' · ')), teach, steps, stampCard, bonus);
 }
 
@@ -529,53 +519,52 @@ function nextRound() { if (!game) return; game.round++; setupRound(); render(); 
 
 function renderPlan(m) {
   const tips = [
-    '하루 20분. 길게 한 번보다 짧게 자주가 낫습니다. 쉬는 날이 있어도 다음 Day부터 이어 가면 됩니다.',
-    '지안이 진도에 맞춰 앞 블렌드 복습 5일로 시작해 끝 블렌드, 두 글자 한 소리, 매직 e, 모음 두 개 순서로 올라갑니다. 짧은 모음 책(KB 1~15번)은 뺐습니다.',
-    '소리 책(Phonics Readers 16~30번)이 있는 15일은 그날 소리와 책을 맞췄고, 나머지 25일은 이야기책(Sight Words Readers)을 순서대로 읽습니다. 게임에는 전날 단어가 섞여 나와 복습이 됩니다.',
+    '하루 20~25분. 길게 한 번보다 짧게 자주가 낫습니다. 쉬는 날이 있어도 다음 Day부터 이어 가면 됩니다.',
+    '학원 교재와 같은 순서로 한 단원을 3일에 합니다. 1일째 단어, 2일째 문장, 3일째 글. 13단원이 39일이고 40일째는 섞어 읽기입니다.',
+    '숙제 프린트의 문장과 글은 그 단원까지 배운 소리로 읽을 수 있게 새로 쓴 것입니다. 학원 교재의 글과 같지는 않습니다.',
+    '글은 5번 읽고 별을 하나씩 색칠합니다. 처음엔 손가락으로 짚으며, 나중엔 빠르게. 베껴 쓰기는 한 문장씩 소리 내어 읽고 씁니다.',
     '막혔을 때는 세 단계로: 소리를 하나씩 짚기 → 이어 붙이기 → 한 번 더 빨리 읽기.',
     '책은 아이가 소리 내어 읽게 하고, 막히면 답을 알려 주기보다 "첫 소리가 뭐였지?"로 다시 읽게 합니다.',
-    '쓸 때는 단어를 말하면서 쓰게 합니다. 글씨 모양보다 소리와 글자를 잇는 게 목적입니다.',
+    '소리 책(Phonics Readers 16~30번) 15권은 가능한 한 그 소리를 배우는 날에 넣었고, 나머지 25일은 이야기책(Sight Words Readers)을 읽습니다.',
     '도장 5개마다 용돈입니다. 도장판의 💰를 누르면 "받았어요"로 바뀝니다. 잘못 찍은 도장은 그날 화면의 "도장 취소"로 지웁니다.',
-    '미션은 하루 5개, 20~25분입니다. 화면은 소리와 책 두 가지만 매일 보고, 나머지는 카드·빙고·쓰기처럼 손으로 하는 놀이가 날마다 바뀝니다.',
-    '5일째마다 더빙과 "내 마음대로 시간"이 있는 날입니다. 용돈 받는 날과 겹칩니다.',
-    '단어 카드는 아래 일정표 위의 버튼으로 단계별로 한꺼번에 뽑아 두면 편합니다.',
-    '아이가 지루해하면 도장판에서 다른 날을 눌러 책을 바꿔 읽어도 됩니다.'
+    '숙제가 버거운 날은 2쪽 중 1쪽만 하고 나머지는 다음 날 몸풀기 대신 해도 됩니다.'
   ];
   const ul = xs => el('ul', { cls: 'tips' }, xs.map(x => el('li', {}, x)));
   const tbl = (head, body) => el('div', { cls: 'table-wrap' }, el('table', {}, el('tr', {}, head.map(h => el('th', {}, h))), body.map(r => el('tr', {}, r.map(c => el('td', {}, c))))));
   const todo = el('div', { cls: 'card todo' }, el('h2', {}, '엄마가 할 일'),
     el('h3', {}, '시작 전에 한 번'), ul([
-      '첫 단계 단어 카드를 뽑아 자르기 (아래 "단어 카드 한꺼번에 뽑기", 앞 블렌드 복습은 30장)',
       '아래 "용돈 설정"에서 금액 정하기',
       'Chrome에서 리딩게이트에 로그인해 두기']),
     el('h3', {}, '매일 시작 전 2~3분'), ul([
-      '오늘 미션 화면의 "🧺 엄마 준비" 줄에 나온 프린트 뽑기. 표시 프린트는 매일 한 장',
-      '어제 카드와 오늘 카드 꺼내 두기']),
+      '오늘 미션 화면의 "숙제 프린트"를 눌러 2쪽 뽑기',
+      '단원 첫날(Day 1, 4, 7…)에는 "카드 프린트"로 새 카드 10장을 뽑아 자르기',
+      '"👩‍🏫 이렇게 알려 주세요"를 펼쳐 그날 정답 미리 보기']),
     el('h3', {}, '매일 20분 동안'), tbl(['미션', '엄마가 하는 일'], [
-      ['몸풀기', '어제 카드를 넘겨 주며 시간 재기. 한 번은 엄마도 읽어서 대결하기'],
-      ['소리', '그날 영상이나 챈트를 찾아 틀어 주기. 영상이 없는 날은 단어를 천천히 말해 주고 같이 소리 쪼개기. 방법은 아래 "소리별 가르치는 법"'],
-      ['책', 'LIBRARY의 KB 목록에서 그날 책 제목을 찾아 열기. 읽는 걸 들어 주기. 막히면 답을 말하지 말고 "첫 소리가 뭐였지?"로 다시 읽게 하기'],
-      ['놀이 · 쓰기', '날마다 다름 (아래 표)']]),
-    el('h3', {}, '날마다 바뀌는 부분 (5일마다 반복)'), tbl(['날', '놀이에서', '쓰기에서'], [
-      ['Day 1, 6, 11…', '카드 6장을 집 안에 숨기기', '말하면서 쓰는지 봐 주기'],
-      ['Day 2, 7, 12…', '사이트 워드 영상과 게임 틀어 주기', '오늘 단어 3개 불러 주기'],
-      ['Day 3, 8, 13…', '빙고판 한 장 들고 같이 하기', '말하면서 쓰는지 봐 주기'],
-      ['Day 4, 9, 14…', '사이트 워드 영상과 게임 틀어 주기', '단어 3개를 일부러 틀리게 써 주기'],
-      ['Day 5, 10, 15…', '더빙 녹음 화면 열어 주기', '지안이가 고른 책이나 영화 틀어 주기']]),
+      ['몸풀기', '단원 첫날은 영상을 틀어 주거나 단어를 천천히 말해 주며 같이 소리 쪼개기. 나머지 날은 카드를 넘겨 주며 시간 재기'],
+      ['숙제', '옆에 앉아 지켜보기. 표시가 틀리면 답을 말하지 말고 "모음 어디 있어?", "붙어 있는 친구들은?"으로 다시 묻기. 끝나면 정답 확인'],
+      ['책', 'LIBRARY의 KB 목록에서 그날 책 제목을 찾아 열기. 읽는 걸 들어 주기'],
+      ['놀이', '날마다 다름 (아래 표)']]),
+    el('h3', {}, '숙제는 3일마다, 놀이는 5일마다 돌아옵니다'), tbl(['숙제', '종이에서 하는 일', '엄마가 볼 것'], [
+      ['1일째 단어', '표시하기, 따라 쓰기, 그림 고르기, 소리 고르고 쓰기', '쓰면서 소리 내어 읽는지'],
+      ['2일째 문장', '소리끼리 나눠 쓰기, 문장 읽고 그림 고르기, 두 문장 합치기', '문장을 끝까지 소리 내어 읽는지'],
+      ['3일째 글', '글 5번 읽고 베껴 쓰기, Yes/No, 읽고 그리기, 내 사전', '5번 읽을 때마다 별을 색칠했는지']]),
+    tbl(['놀이', '엄마가 하는 일'], [
+      ['보물찾기', '카드를 집 안에 숨기기'],
+      ['사이트 워드 + 게임', '영상과 게임 틀어 주기'],
+      ['단어 빙고', '빙고판 한 장 들고 같이 하기'],
+      ['더빙 스튜디오', '녹음 화면 열어 주기']]),
     el('h3', {}, '끝나고'), ul([
       '미션 체크와 도장은 지안이가 직접 누르게 하기',
-      '도장 5개째 날에는 용돈을 주고, 도장판에서 💰를 눌러 "받았어요"로 바꾸기']),
-    el('h3', {}, '단계가 바뀔 때 (40일 중 여섯 번)'), ul([
-      '다음 단계 카드를 뽑아 자르기. 전날 "🧺 엄마 준비" 줄에 알림이 뜹니다']));
+      '도장 5개째 날에는 용돈을 주고, 도장판에서 💰를 눌러 "받았어요"로 바꾸기']));
   const howto = el('div', { cls: 'card howto' }, el('h2', {}, '소리별 가르치는 법'),
     STAGES.slice(0, -1).map(([start, name], i) => [
-      el('h3', {}, name, el('small', {}, 'Day ' + (start + 1) + '~' + STAGES[i + 1][0] + ' · ' + [...new Set(DAYS.slice(start, STAGES[i + 1][0]).map(x => x[0]))].join(', '))),
+      el('h3', {}, name, el('small', {}, 'Day ' + (start + 1) + '~' + STAGES[i + 1][0] + ' · ' + UNITS.filter(u => u.stage === i).map(u => u.pat).join(', '))),
       el('p', {}, el('b', {}, '무엇'), TEACH[i][0]), el('p', {}, el('b', {}, '방법'), TEACH[i][1]), el('p', {}, el('b', {}, '자주 틀리는 곳'), TEACH[i][2]),
       el('p', {}, el('b', {}, '표시하는 법'), MARK[i][1]), el('div', {}, MARK[i][0].map(mk)), el('p', {}, el('b', {}, '이렇게 말해 주세요'), MARK[i][2])]));
   const marks = el('div', { cls: 'card howto marks' }, el('h2', {}, '단어에 표시하는 법'),
     el('p', {}, '학원에서 하는 "모음 찾아 표시, 블렌드 잇기"를 집에서도 그대로 하고, 긴 모음용 표시만 더합니다. 기호는 교재마다 조금씩 다르니, 학원 표시와 모양이 다르면 학원 것을 따르세요.'),
     tbl(['대상', '표시', '예'], [
-      ['짧은 모음', '모음 위에 ˘ (학원에서 체크로 하면 체크)', mk('ca^t')],
+      ['짧은 모음', '모음 위에 점 (학원 교재와 같은 방식)', mk('ca^t')],
       ['블렌드 (소리 둘)', '두 글자 아래를 곡선으로 잇기', mk('(st)o^p')],
       ['두 글자 한 소리', '두 글자 아래에 곧은 밑줄', mk('[sh]i^p')],
       ['긴 모음', '모음 위에 가로줄', mk('go-')],
@@ -589,47 +578,88 @@ function renderPlan(m) {
     el('div', {}, [mk('ca^t'), mk('c{a-ke/}'), mk('ki^t'), mk('k{i-te/}'), mk('ho^p'), mk('h{o-pe/}')]),
     el('p', {}, '카드 끝의 e를 손가락으로 가렸다 뗐다 하며 짝으로 읽으면 차이가 가장 잘 들립니다. have, give, come처럼 규칙을 안 따르는 단어는 사이트 워드로 통째로 익힙니다.'),
     el('h3', {}, '표시하는 순서'),
-    ul(['모음을 찾는다', '끝에 e가 있는지, 모음이 두 개 붙어 있는지 본다', '짧은 모음이면 ˘, 긴 모음이면 가로줄을 긋는다', '블렌드는 곡선, 한 소리 팀은 밑줄', '표시를 따라 손가락으로 짚으며 읽는다']),
+    ul(['모음을 찾는다', '끝에 e가 있는지, 모음이 두 개 붙어 있는지 본다', '짧은 모음이면 점, 긴 모음이면 가로줄을 긋는다', '블렌드는 곡선, 한 소리 팀은 밑줄', '표시를 따라 손가락으로 짚으며 읽는다']),
     el('p', {}, '엄마가 대신 표시해 주지 말고 연필을 지안이에게 줍니다. 틀리게 표시하면 답을 말하지 말고 위의 질문을 다시 물어보세요. 표시는 처음 배우는 며칠 동안만 쓰고, 읽기가 편해지면 표시 없이 읽게 합니다.'));
   const rows = [];
   for (let d = 0; d < TOTAL; d++) {
     const p = plan(d);
-    if (STAGES.some(([start]) => start === d)) rows.push(el('tr', { cls: 'wk' }, el('td', { colspan: '5' }, stageOf(d))));
-    rows.push(el('tr', {}, el('td', {}, 'Day ' + (d + 1)), el('td', { cls: 'en' }, p.pattern + (p.isReview ? ' (복습)' : '')), el('td', {}, missions(d)[3].title), el('td', { cls: 'en' }, p.book.title),
-      el('td', {}, p.book.sheet ? el('a', { href: p.book.sheet, target: '_blank' }, '워크시트') : '')));
+    if (STAGES.some(([start]) => start === d)) rows.push(el('tr', { cls: 'wk' }, el('td', { colspan: '6' }, stageOf(d))));
+    rows.push(el('tr', {}, el('td', {}, 'Day ' + (d + 1)), el('td', { cls: 'en' }, 'Unit ' + p.unitNo + ' · ' + p.pattern), el('td', {}, ['단어', '문장', '글', '마무리'][p.part]), el('td', {}, missions(d)[3].title), el('td', { cls: 'en' }, p.book.title),
+      el('td', {}, el('button', { cls: 'btn', on: { click: () => printHomework(d) } }, '숙제')))); 
   }
   m.append(todo, marks, howto,
     el('div', { cls: 'card' }, el('h2', {}, '부모 가이드'), el('ul', { cls: 'tips' }, tips.map(t => el('li', {}, t)))),
     el('div', { cls: 'card' }, el('h2', {}, '용돈 설정'), el('label', {}, '도장 5개마다 ',
       el('input', { type: 'number', min: '0', step: '100', value: String(state.reward.amount), style: 'font:inherit;width:110px;padding:6px', on: { change: e => { state.reward.amount = Math.max(0, Number(e.target.value) || 0); save(); render(); } } }), ' 원')),
-    el('div', { cls: 'card' }, el('h2', {}, '단어 카드 한꺼번에 뽑기'), el('div', { cls: 'bonus' }, STAGES.slice(0, -1).map(([start, name], i) =>
-      el('button', { on: { click: () => printCards(Array.from({ length: STAGES[i + 1][0] - start }, (_, k) => start + k)) } }, name + ' (' + (STAGES[i + 1][0] - start) * 6 + '장)')))),
-    el('div', { cls: 'card' }, el('h2', {}, '40일 일정'), el('div', { cls: 'table-wrap' }, el('table', {}, el('tr', {}, ['날', '소리', '놀이', '책', '프린트'].map(h => el('th', {}, h))), rows))),
+    el('div', { cls: 'card' }, el('h2', {}, '단어 카드 한꺼번에 뽑기'), el('div', { cls: 'bonus' }, UNITS.map((u, i) =>
+      el('button', { on: { click: () => printCards(wordsOf(u)) } }, 'Unit ' + (i + 1) + ' · ' + u.pat)))),
+    el('div', { cls: 'card' }, el('h2', {}, '40일 일정'), el('div', { cls: 'table-wrap' }, el('table', {}, el('tr', {}, ['날', '단원', '숙제', '놀이', '책', '프린트'].map(h => el('th', {}, h))), rows))),
     el('div', { cls: 'card' }, el('button', { cls: 'btn', on: { click: () => { if (confirm('모든 도장과 기록을 지울까요?')) { state = { days: {}, reward: { amount: state.reward.amount, paid: [] } }; save(); render(); } } } }, '기록 처음부터 다시')));
 }
 
-function printSheet(d, blank) {
-  const p = plan(d);
-  const guide = (text, cls) => el('div', { cls: 'guide' }, text ? el('span', { cls: cls || '' }, text) : []);
-  $('#sheet').replaceChildren(
-    el('h2', {}, 'Day ' + (d + 1) + ' · ' + (blank ? 'Listen and write' : p.pattern)),
-    el('div', { cls: 'meta' }, el('span', {}, 'Name: Roy'), el('span', {}, 'Date: ____________')),
-    ...p.words.map(w => blank ? el('div', { cls: 'row', style: 'grid-template-columns:1fr 1fr' }, guide(), guide()) : el('div', { cls: 'row' }, guide(w, 'model'), guide(w), guide())),
-    el('div', { cls: 'draw' }, 'Draw your favorite word!'));
+const sheetHead = (d, title) => [
+  el('h2', {}, 'Unit ' + plan(d).unitNo + ' · ' + plan(d).pattern + ' · ' + title),
+  el('div', { cls: 'meta' }, el('span', {}, 'Day ' + (d + 1) + '   Name: Roy'), el('span', {}, 'Date: ____________'))];
+const guide = (text, cls) => el('div', { cls: 'guide' }, text ? el('span', { cls: cls || '' }, text) : []);
+const lines = n => Array.from({ length: n }, () => el('div', { cls: 'guide wide' }));
+const sec = (title, how) => el('h3', {}, el('b', {}, title), how);
+const pageBreak = () => el('div', { cls: 'pb' });
+
+function printHomework(d) {
+  const p = plan(d), u = p.unit, ws = u.words.map(x => x.split('|')), pics = ws.filter(w => PICS[w[0]]);
+  const traceRow = w => el('div', { cls: 'row trace' }, pic(w[0]), guide(w[0]), guide(), guide());
+  let body;
+  if (p.part === 0) {
+    const half = Math.min(4, Math.ceil(pics.length / 2)), circle = pics.slice(0, half), check = pics.slice(half, half + 4);
+    const labelOf = w => u.groups.find(g => g[1].includes(w))[0];
+    body = [...sheetHead(d, 'Words'),
+      sec('Prove the words', '모음에 점, 붙어 있는 글자는 이어요. 그리고 읽어요.'),
+      el('div', { cls: 'prove' }, ws.map(w => el('span', {}, w[0]))),
+      sec('Trace and write', '따라 쓰고, 두 번 더 써요. 쓰면서 소리 내어 읽어요.'),
+      ...ws.slice(0, 5).map(traceRow), pageBreak(),
+      ...ws.slice(5).map(traceRow),
+      sec('Read and Circle', '단어를 읽고 맞는 그림에 동그라미.'),
+      el('div', { cls: 'two' }, circle.map(w => el('div', { cls: 'pick' }, el('b', {}, w[0]),
+        shuffle([w, ...shuffle(pics.filter(x => x !== w)).slice(0, 2)]).map(x => pic(x[0]))))),
+      sec('Check and Write', '그림을 보고 맞는 소리에 체크. 그리고 단어를 써요.'),
+      el('div', { cls: 'two' }, check.map(w => el('div', { cls: 'chk' }, pic(w[0]),
+        el('div', {}, shuffle([labelOf(w[0]), u.groups.find(g => g[0] !== labelOf(w[0]))[0]]).map(l => el('label', {}, '☐ ' + l))), guide())))];
+  } else if (p.part === 1) {
+    body = [...sheetHead(d, 'Sentences'),
+      sec('Find and Write', '단어를 소리끼리 나눠 써요.'),
+      el('div', { cls: 'wbox' }, shuffle(ws.map(w => w[0])).join('   ')),
+      el('div', { cls: 'gboxes' }, u.groups.map(([name, list]) => el('div', { cls: 'gbox' }, el('b', {}, name), list.map(() => el('div', { cls: 'blank' }))))),
+      sec('Read and Check', '문장을 읽고 맞는 그림에 체크.'),
+      el('div', { cls: 'two' }, u.sents.map((x, i) => el('div', { cls: 'sent' }, el('p', {}, (i + 1) + '. ' + x[0]), shuffle([x[1], x[2]]).map(e => el('span', { cls: 'opt' }, '☐', e.split(',').map(pic)))))),
+      pageBreak(),
+      sec('Fill in the blanks', '두 문장을 한 문장으로 만들어요.'),
+      ...u.joins.map((j, i) => el('div', { cls: 'join' }, el('p', {}, (i + 1) + '. ' + j[0]), el('p', {}, j[1]),
+        el('p', { cls: 'out' }, '➜ ', j[2].split('___').flatMap((t, k) => k ? [el('i', {}), t] : [t])))),
+      sec('Write', '마음에 드는 문장 하나를 골라 써요.'), ...lines(2)];
+  } else if (p.part === 2) {
+    body = [...sheetHead(d, 'Story'),
+      sec('Read and Write', '글을 5번 읽고, 읽을 때마다 별을 색칠해요. 그리고 베껴 써요.'),
+      el('div', { cls: 'story' }, u.story.map(t => el('p', {}, t)), el('p', { cls: 'stars' }, 'Practice and color the star!  ☆ ☆ ☆ ☆ ☆')),
+      ...lines(6), pageBreak(),
+      sec('Read and Check', '글을 다시 읽고 Yes나 No에 체크.'),
+      ...u.yn.map((q, i) => el('div', { cls: 'yn' }, el('span', {}, (i + 1) + '. ' + q[0]), el('span', {}, '☐ Yes   ☐ No'))),
+      sec('Read and Draw', '읽고 그림을 그려요.'),
+      el('div', { cls: 'story' }, el('p', {}, u.draw)), el('div', { cls: 'draw' }),
+      sec('My Dictionary', '단어 하나를 골라 그림과 문장을 써요.'),
+      el('div', { cls: 'wbox' }, 'Word Box:   ' + pics.slice(0, 5).map(w => w[0]).join('   ')),
+      el('div', { cls: 'dict' }, el('div', {}, el('p', {}, 'Word'), guide(), el('p', {}, 'Sentence'), guide()), el('div', { cls: 'draw' }, 'Picture'))];
+  } else {
+    body = [...sheetHead(d, 'Mix'),
+      sec('Prove the words', '지금까지 배운 표시를 다 써 봐요. 그리고 읽어요.'),
+      el('div', { cls: 'prove' }, UNITS.map(x => el('span', {}, wordsOf(x)[1]))),
+      sec('My best sentences', '제일 좋아하는 문장 세 개를 써요.'), ...lines(3),
+      sec('Draw', '40일 동안 제일 재미있었던 것을 그려요.'), el('div', { cls: 'draw' })];
+  }
+  $('#sheet').replaceChildren(el('div', { cls: 'hw' }, body));
   window.print();
 }
-function printMark(d) {
-  const p = plan(d);
-  $('#sheet').replaceChildren(
-    el('h2', {}, 'Day ' + (d + 1) + ' · Mark and read · ' + p.pattern),
-    el('div', { cls: 'meta' }, el('span', {}, 'Name: Roy'), el('span', {}, 'Date: ____________')),
-    el('p', { cls: 'steps' }, '1. 모음 찾기  2. 끝에 e? 모음 두 개?  3. 표시하기  4. 짚으며 읽기'),
-    el('div', { cls: 'ex' }, 'Example ', MARK[p.stage][0].map(mk)),
-    el('div', { cls: 'markwords' }, p.words.map(w => el('div', {}, w))));
-  window.print();
-}
-function printCards(days) {
-  $('#sheet').replaceChildren(el('div', { cls: 'wcards' }, days.flatMap(d => plan(d).words).map(w => el('div', { cls: 'wcard' }, w))));
+function printCards(words) {
+  $('#sheet').replaceChildren(el('div', { cls: 'wcards' }, words.map(w => el('div', { cls: 'wcard' }, w))));
   window.print();
 }
 function bingoPool(d) {
