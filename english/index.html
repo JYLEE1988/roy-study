@@ -6,7 +6,7 @@
 <title>Roy's English Adventure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../common/space.css">
 <style>
   .mission-head { display:grid; grid-template-columns:auto 1fr; gap:6px 22px; align-items:center; }
@@ -131,15 +131,13 @@
   .marks td:first-child { white-space:nowrap; }
   .marks .mk { margin-top:.8em; }
   .teach .mk, .howto .mk { font-size:26px; }
-  @font-face { font-family:'Playpen Sans'; font-weight:100 800; font-display:swap; src:url(../common/fonts/playpen-sans.woff2) format('woff2'); }
-  @font-face { font-family:'Fredoka'; font-weight:600; font-display:swap; src:url(../common/fonts/fredoka-600.woff2) format('woff2'); }
-  #sheet { display:none; font-family:'Playpen Sans','Andika','Jua','Apple SD Gothic Neo',sans-serif; color:#23284d; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  #sheet { display:none; font-family:'Outfit','Jua','Apple SD Gothic Neo',sans-serif; font-weight:500; color:#23284d; -webkit-print-color-adjust:exact; print-color-adjust:exact;
     --c1:#ff7a59; --c2:#2bb3e6; --c3:#35b56a; --c4:#a66bff; --c5:#f5a800; }
   @media print {
     header, nav, main, footer { display:none !important; }
     html, body { background:#fff !important; }
     #sheet { display:block; padding:6mm 4mm; }
-    #sheet h2 { font-family:'Fredoka','Playpen Sans',sans-serif; font-weight:600; font-size:25px; margin:0 0 5px; color:#fff; background:var(--stage, var(--c2)); border-radius:4mm; padding:1.5mm 5mm; }
+    #sheet h2 { font-family:'Arvo','Outfit',sans-serif; font-weight:700; font-size:25px; margin:0 0 5px; color:#fff; background:var(--stage, var(--c2)); border-radius:4mm; padding:1.5mm 5mm; }
     #sheet .meta { display:flex; justify-content:space-between; font-size:16px; margin-bottom:10px; padding:0 2mm; }
     .row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:12px; }
     .guide { height:19mm; border-top:1px solid #9bd4ee; border-bottom:1.5px solid #2b8fc0; position:relative; }
@@ -156,20 +154,20 @@
     .pb { break-after:page; }
     .hw h3 { font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif; font-size:13px; font-weight:400; margin:5mm 0 2.5mm; color:#444; --c:var(--c1); }
     .hw h3:nth-of-type(4n+2) { --c:var(--c2); } .hw h3:nth-of-type(4n+3) { --c:var(--c3); } .hw h3:nth-of-type(4n+4) { --c:var(--c4); }
-    .hw h3 b { display:inline-block; font-family:'Fredoka','Playpen Sans',sans-serif; font-weight:600; font-size:17px; background:var(--c); border-radius:20px; padding:.8mm 4.5mm; margin-right:3mm; color:#fff; }
-    .hw .n { font-family:'Fredoka',sans-serif; font-weight:600; color:var(--c1); margin-right:1.5mm; }
+    .hw h3 b { display:inline-block; font-family:'Arvo','Outfit',sans-serif; font-weight:700; font-size:17px; background:var(--c); border-radius:20px; padding:.8mm 4.5mm; margin-right:3mm; color:#fff; }
+    .hw .n { font-family:'Arvo',sans-serif; font-weight:700; color:var(--c1); margin-right:1.5mm; }
     .hw .box { color:var(--c2); }
     .prove { display:grid; grid-template-columns:repeat(5, 1fr); gap:3mm 2mm; }
     .prove span { font-size:9.5mm; letter-spacing:.1em; text-align:center; padding:6mm 0 4mm; border:1.5px solid #ffc9a8; background:#fff6ee; border-radius:3mm; }
-    .row.trace { grid-template-columns:13mm 1fr 1fr 1fr; align-items:center; margin-bottom:3.2mm; }
-    .pic { display:inline-block; width:12mm; height:12mm; }
+    .row.trace { grid-template-columns:15mm 1fr 1fr 1fr; align-items:center; margin-bottom:3.2mm; }
+    .pic { display:inline-block; width:15mm; height:15mm; }
     .pic svg { width:100%; height:100%; display:block; }
     .guide.wide { margin-bottom:5mm; }
     .two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4mm 6mm; }
     .pick { display:flex; align-items:center; justify-content:space-between; gap:2mm; border:1.5px solid #a9dcf3; border-radius:3mm; padding:2mm 4mm; break-inside:avoid; }
     .pick b { font-size:8.5mm; font-weight:500; min-width:25mm; }
-    .pick .pic { width:14mm; height:14mm; }
-    .chk { display:grid; grid-template-columns:14mm 1fr; gap:1mm 3mm; align-items:center; border:1.5px solid #d3bbff; border-radius:3mm; padding:2mm 3mm 4mm; break-inside:avoid; }
+    .pick .pic { width:17mm; height:17mm; }
+    .chk { display:grid; grid-template-columns:16mm 1fr; gap:1mm 3mm; align-items:center; border:1.5px solid #d3bbff; border-radius:3mm; padding:2mm 3mm 4mm; break-inside:avoid; }
     .chk label { display:block; font-size:5.5mm; }
     .chk .guide { grid-column:1 / -1; height:15mm; }
     .wbox { border:1.5px dashed var(--c3); background:#f0faf3; border-radius:3mm; padding:2mm 4mm; font-size:6.5mm; text-align:center; margin-bottom:3mm; white-space:pre-wrap; }
@@ -182,7 +180,7 @@
     .sent { border:1.5px solid #a9dcf3; border-radius:3mm; padding:2mm 4mm 3mm; break-inside:avoid; }
     .sent p { font-size:6.2mm; margin:0 0 2mm; }
     .sent .opt { display:inline-flex; align-items:center; gap:2mm; font-size:8mm; margin-right:8mm; }
-    .sent .pic { width:14mm; height:14mm; }
+    .sent .pic { width:17mm; height:17mm; }
     .join { margin-bottom:6mm; break-inside:avoid; }
     .join p { font-size:6.5mm; margin:0 0 1mm; }
     .join .out { margin-top:3mm; }
@@ -223,6 +221,7 @@ const RG_PHONICS2 = 'https://www.readinggate.com/ko/8th/library/kinder/dodoabc/p
 const PREK = 'https://www.readinggate.com/ko/8th/library/kinder/dodoabc/';
 const RG = 'https://www.readinggate.com/ko/8th/';
 const RG_PRACTICE = 'https://www.readinggate.com/ko/8th/word-practice/eb';
+const RG_CODE = n => 'EB-KB-' + String(n).padStart(3, '0');
 const RG_SHEET = n => 'https://ozreport.a1edu.com/OZ/WorkSheet.html?args1=EBKB' + String(n).padStart(3, '0');
 
 // 날마다: [소리, 영상 세트(1=Phonics 1, 2=Phonics 2), 영상 이름, 오늘 단어 6개, 종류(n=새 영상, t=소리 쪼개기, r=복습), 책]
@@ -293,8 +292,8 @@ function plan(d) {
   const [pattern, set, video, words, kind] = DAYS[d];
   const b = DAYS[d][5];
   const book = typeof b === 'number'
-    ? { title: BOOKS[b - 1], sheet: RG_SHEET(b) }
-    : { title: b, sheet: null };
+    ? { title: BOOKS[b - 1], code: RG_CODE(b), sheet: RG_SHEET(b) }
+    : { title: b[0], code: RG_CODE(b[1]), sheet: null };
   return { isReview: kind === 'r', kind, pattern, words, book, stage: STAGES.findLastIndex(([start]) => start <= d),
     unit: UNITS[unitOf(d)], unitNo: unitOf(d) + 1, part: partOf(d),
     video: 'Phonics ' + set + ' · ' + video, videoUrl: set === 1 ? RG_PHONICS1 : RG_PHONICS2 };
@@ -368,7 +367,7 @@ function missions(d) {
     sub: ['표시하고, 따라 쓰고, 그림 고르기 (2쪽)', '소리끼리 나눠 쓰고, 문장 읽고, 두 문장 합치기 (2쪽)', '글을 5번 읽고 베껴 쓰기, Yes/No, 그리기, 내 사전 (2쪽)', '배운 단어에 표시하고, 제일 좋아하는 문장 쓰기'][p.part],
     action: btn('숙제 프린트', () => printHomework(d)) });
 
-  list.push({ id: 'book', icon: '📖', title: '책 읽어 주기: ' + p.book.title, sub: (d > 0 ? '어제 책 한 번 읽고 → ' : '') + '오늘 책을 듣고, 엄마 아빠에게 읽어 주고, 퀴즈', action: link(RG + 'library/eb/level/KB', '책 열기') });
+  list.push({ id: 'book', icon: '📖', title: '책 읽어 주기: ' + p.book.title + ' (' + p.book.code + ')', sub: (d > 0 ? '어제 책 한 번 읽고 → ' : '') + '오늘 책을 듣고, 엄마 아빠에게 읽어 주고, 퀴즈', action: link(RG + 'library/eb/level/KB', '책 열기') });
 
   list.push([
     { id: 'play', icon: '🕵️', title: '보물찾기', sub: '이 단원 카드를 집 안에 숨겨요. 찾아와서 읽으면 성공!', action: el('span') },
@@ -552,7 +551,7 @@ function renderPlan(m) {
     el('h3', {}, '매일 20분 동안'), tbl(['미션', '엄마가 하는 일'], [
       ['몸풀기', '단원 첫날은 영상을 틀어 주거나 단어를 천천히 말해 주며 같이 소리 쪼개기. 나머지 날은 카드를 넘겨 주며 시간 재기'],
       ['숙제', '옆에 앉아 지켜보기. 표시가 틀리면 답을 말하지 말고 "모음 어디 있어?", "붙어 있는 친구들은?"으로 다시 묻기. 끝나면 정답 확인'],
-      ['책', 'LIBRARY의 KB 목록에서 그날 책 제목을 찾아 열기. 읽는 걸 들어 주기'],
+      ['책', 'LIBRARY의 KB 목록에서 책 제목 옆 코드(EB-KB-025 같은 것)로 그날 책을 찾아 열기. 읽는 걸 들어 주기'],
       ['놀이', '날마다 다름 (아래 표)']]),
     el('h3', {}, '숙제는 3일마다, 놀이는 5일마다 돌아옵니다'), tbl(['숙제', '종이에서 하는 일', '엄마가 볼 것'], [
       ['1일째 단어', '표시하기, 따라 쓰기, 그림 고르기, 소리 고르고 쓰기', '쓰면서 소리 내어 읽는지'],
@@ -594,7 +593,7 @@ function renderPlan(m) {
   for (let d = 0; d < TOTAL; d++) {
     const p = plan(d);
     if (STAGES.some(([start]) => start === d)) rows.push(el('tr', { cls: 'wk' }, el('td', { colspan: '6' }, stageOf(d))));
-    rows.push(el('tr', {}, el('td', {}, 'Day ' + (d + 1)), el('td', { cls: 'en' }, 'Unit ' + p.unitNo + ' · ' + p.pattern), el('td', {}, ['단어', '문장', '글', '마무리'][p.part]), el('td', {}, missions(d)[3].title), el('td', { cls: 'en' }, p.book.title),
+    rows.push(el('tr', {}, el('td', {}, 'Day ' + (d + 1)), el('td', { cls: 'en' }, 'Unit ' + p.unitNo + ' · ' + p.pattern), el('td', {}, ['단어', '문장', '글', '마무리'][p.part]), el('td', {}, missions(d)[3].title), el('td', { cls: 'en' }, p.book.title + ' · ' + p.book.code),
       el('td', {}, el('button', { cls: 'btn', on: { click: () => printHomework(d) } }, '숙제')))); 
   }
   m.append(todo, marks, howto,

@@ -1,12 +1,14 @@
 /* 우주 탐험: 짙은 밤하늘 위에 밝은 조종판 카드. 단계마다 행성 색이 하나씩 붙는다. */
+@font-face { font-family:'Outfit'; font-weight:400 700; font-display:swap; src:url(fonts/outfit.woff2) format('woff2'); }
+@font-face { font-family:'Arvo'; font-weight:700 800; font-display:swap; src:url(fonts/arvo-700.woff2) format('woff2'); }
 :root {
   color-scheme: light;
   --space:#12173a; --space-2:#2b1d63; --panel:#fffaf0; --ink:#1b2145; --muted:#6b7399; --line:#e6dfcc;
   --rocket:#ff5a3c; --rocket-d:#c93a20; --star:#ffc93c; --star-d:#d79a00; --go:#19c37d; --go-d:#0e9a60; --sky:#4cc9f0; --sky-d:#1f9cc4;
-  --display:'Baloo 2','Jua','Apple SD Gothic Neo',sans-serif;
+  --display:'Arvo','Jua','Apple SD Gothic Neo',sans-serif;
   --ko:'Jua','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
   --body:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-  --read:'Andika','Chalkboard SE','Comic Sans MS',sans-serif;
+  --read:'Outfit','Jua','Apple SD Gothic Neo',sans-serif;
 }
 * { box-sizing:border-box; }
 html { background:var(--space); }

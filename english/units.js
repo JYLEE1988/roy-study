@@ -121,7 +121,4 @@ const UNITS = [
     draw: 'A horse drives a car to the park. It has a fork and a lot of corn. A shark with a horn swims by in the storm!' }
 ];
 // 날마다 읽는 책 40권. 숫자는 KB Phonics Readers 번호, 글자는 이야기책(Sight Words Readers) 제목
-const DAY_BOOKS = [25, 26, 27, 28, 29, 'Mouse in the Box', 'Dino and Bono', 'Bear and Bird', 'At the Restaurant', 30, "Hannah's Trip", 'Amy Helps Her Mommy',
-  'My Grandma', 'Lazy Daisy', 'Hiss the Snake', "Sophia's Alien", 'Little Sam', 'The Chocolate Cake', 16, 'Strawberry Picking', 'My Favorite Colors',
-  18, 'Just Me and Dad', 'Bee Trouble', 19, 20, "Connie's Best Friend", 21, "Pepper's Prize", 'The Crab in the Shell', 17, 'The Pizza Party', 'Mind Your Manners, Billy!',
-  23, "Jojo's Trunk", "Sunny's Violin", 24, 'Brownie and the Dragon', 'Rainy Day Fun', 22];
+const DAY_BOOKS = [25, 26, 27, 28, 29, ["Mouse in the Box", 44], ["Dino and Bono", 43], ["Bear and Bird", 57], ["At the Restaurant", 58], 30, ["Hannah's Trip", 62], ["Amy Helps Her Mommy", 47], ["My Grandma", 46], ["Lazy Daisy", 67], ["Hiss the Snake", 50], ["Sophia's Alien", 54], ["Little Sam", 53], ["The Chocolate Cake", 49], 16, ["Strawberry Picking", 63], ["My Favorite Colors", 59], 18, ["Just Me and Dad", 96], ["Bee Trouble", 82], 19, 20, ["Connie's Best Friend", 88], 21, ["Pepper's Prize", 84], ["The Crab in the Shell", 93], 17, ["The Pizza Party", 71], ["Mind Your Manners, Billy!", 72], 23, ["Jojo's Trunk", 73], ["Sunny's Violin", 90], 24, ["Brownie and the Dragon", 76], ["Rainy Day Fun", 86], 22];
